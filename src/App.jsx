@@ -23,14 +23,24 @@ const navigation = [
 
 const experience = [
   {
-    id: "american-airlines",
-    organization: "Aggie Data Science Club × American Airlines",
-    role: "Team Lead, Future Market Prediction",
+    id: "vr-stroke-rehabilitation",
+    organization: "VR Stroke Rehabilitation",
+    role: "Undergraduate Researcher",
     dates: "Sept. 2026 – Present",
     highlights: [
-      "Leading a team of 4 students forecasting airline market demand up to 2 years out for American Airlines' Network Planning team.",
-      "Benchmarked ticket-price models on 300K+ flights with 5-fold cross-validation; a Random Forest cut average error 45% vs. XGBoost (7% vs. 14% average error).",
-      "Audited the model for data leakage, finding row order (the CSV was sorted by seat class) ranked 2nd in feature importance, then confirmed with cross-validation that accuracy held (R² 0.978 → 0.977).",
+      "Building low-cost motion tracking that measures upper-body movement in stroke patients to support VR-based rehabilitation research.",
+      "Built a markerless 3D arm-tracking pipeline from 2 phones with Pose2Sim and OpenCap and a 1-minute setup; across 16 self-tests, median wrist error was 3.5 cm, right at the edge of the clinical target.",
+    ],
+  },
+  {
+    id: "american-airlines",
+    organization: "Aggie Data Science Club × American Airlines",
+    role: "Team Lead",
+    dates: "Sept. 2026 – Present",
+    highlights: [
+      "Leading 4 students building a 2-year, route-by-route passenger forecast for American Airlines’ Network Planning team.",
+      "Cut error on 2-year passenger totals from 6.4% to 4.1% by building a backtest on 24 hidden months and using it to replace a gradient-boosted tree with a seasonal model.",
+      "Split forecast error by route size and added an error range from 2 backtests, showing planners that small routes miss by 42% vs. 13% for large ones.",
     ],
     linkUrl: "https://github.com/TAMU-Aggie-Data-Science-Club/fall2026-american-airlines",
     linkLabel: "GitHub",
@@ -41,29 +51,45 @@ const experience = [
     role: "Software Engineer Intern",
     dates: "June 2026 – Aug. 2026",
     highlights: [
-      "Built backend and AI features for Finch, a 250+ user job-search app that matches jobs and tailors resumes with LLMs.",
-      "Built a RAG pipeline that retrieves jobs from 93K pgvector embeddings for LLM fit scoring, filtering by seniority so intern searches stop returning senior roles; cut vector search from 8.3 s to 1.3 ms with an HNSW index.",
+      "Developed Flask APIs and LLM-powered job matching for Finch, a job board for college students with 250+ users.",
+      "Cut vector search from 8.3 s to 1.3 ms with an HNSW index in a RAG pipeline that retrieves jobs from 93K pgvector embeddings for LLM fit scoring.",
       "Sped up the first pass of the user profile builder, which turns LinkedIn, GitHub, and resume data into a structured profile, 2.19× by moving it to a faster LLM, with no drop in output quality in side-by-side tests.",
       "Cut failed profile builds from 38% to 5% with the team by catching cut-off LLM responses, forcing structured JSON output, and splitting each project into its own parallel LLM call.",
       "Automated releases with GitHub Actions CI/CD that tests every PR (Pytest, Playwright) and deploys to staging and production, removing manual release steps for all 5 developers.",
+      "Deployed Finch’s API with blue/green releases across 2 EC2 hosts behind an AWS ALB, switching traffic to the new host only after it passed health checks.",
     ],
     linkUrl: "https://applyfinch.com/home",
     linkLabel: "View site",
   },
   {
     id: "maroon-fund",
-    organization: "Maroon Fund at Texas A&M",
-    role: "Quant Engineer",
+    organization: "Maroon Investment Club at Texas A&M",
+    role: "Quant Developer",
     dates: "Jan. 2026 – Present",
     highlights: [
-      "Caught a train/test leak inflating the $70K student-managed fund’s backtest to 104% (the holdout overlapped labeled training dates); rebuilt validation with causal features and a clean 263-day holdout covered by 25 unit tests.",
-      "Built a day-by-day trade simulator with a 3-source data fallback (Alpha Vantage, yfinance, CSV); on the holdout, the strategy returned 65% after costs vs. 26% for holding NVDA (Sharpe ratio 1.43).",
-      "Added risk analytics (Sortino, max drawdown, alpha, beta) benchmarked against the S&P 500, showing the strategy captured 137% of its up-day gains but only 89% of its down-day losses.",
+      "Developing and backtesting trading strategies for a student-run investment fund that manages $70K.",
+      "Caught a data leak that inflated the fund’s backtest to a 104% return, then retested on 263 days of unseen data.",
+      "Built a day-by-day trading simulator where the strategy returned 65% after costs, vs. 26% for just holding NVDA.",
+      "Added risk metrics like Sharpe ratio and max drawdown, showing the strategy gained 37% more than the S&P 500 on up days and lost 11% less on down days.",
     ],
   },
 ];
 
 const projects = [
+  {
+    id: "algoarcade",
+    title: "AlgoArcade",
+    highlights: [
+      "Contributed to a 5-person team’s reinforcement learning framework that learns to play Pokémon FireRed from raw emulator memory, running 16 games in parallel and benchmarking PPO against Claude.",
+      "Designed the reward system that drove learning, raising agents’ success rate 4× (12% → 49%) on the game’s opening segment.",
+      "Hardened rewards against 7 reward-hacking exploits, including a stale memory read that paid agents for badges they never earned.",
+      "Fixed an evaluation bug that scored every agent at 0% by switching every RL experiment to sampled actions, revealing a 36% success rate.",
+    ],
+    tags: ["Python", "PyTorch", "Stable-Baselines3", "Gymnasium"],
+    githubUrl: "https://github.com/sahil-d-patel/AlgoArcade/pulls?q=author:Pri1s",
+    featured: true,
+    tone: "paper",
+  },
   {
     id: "search-engine",
     title: "Search Engine",
@@ -242,9 +268,10 @@ function App() {
               I'm a Computer Science student at Texas A&amp;M University
               (Engineering Honors), building software that sits at the
               intersection of backend systems and AI/ML infrastructure.
-              Right now I'm leading an American Airlines demand-forecasting
-              project with the Aggie Data Science Club and working as a quant
-              engineer at Maroon Fund. This past summer I was a software
+              Right now I'm researching motion tracking for VR stroke
+              rehabilitation, leading an American Airlines passenger-forecasting
+              project with the Aggie Data Science Club, and working as a quant
+              developer at Maroon Investment Club. This past summer I was a software
               engineer intern at{" "}
               <a href="https://applyfinch.com/home" target="_blank" rel="noreferrer">
                 Finch
@@ -328,7 +355,7 @@ function App() {
               <h2>Experience.</h2>
             </div>
             <p>
-              Where I’ve been shipping lately, from production AI features to forecasting and quant research.
+              Where I’ve been shipping lately, from rehabilitation research and production AI to forecasting and quant development.
             </p>
           </div>
 
@@ -361,7 +388,7 @@ function App() {
               <h2>Selected work.</h2>
             </div>
             <p>
-              Recent projects across search, AI agents, backend infrastructure, computer vision, and real-time apps.
+              Recent projects across reinforcement learning, search, AI agents, backend infrastructure, computer vision, and real-time apps.
             </p>
           </div>
 
